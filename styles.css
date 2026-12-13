@@ -1,0 +1,156 @@
+@font-face{font-family:Anek;src:url(fonts/anek-latin.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap}
+@font-face{font-family:"Anek Deva";src:url(fonts/anek-devanagari.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0900-097F,U+200C-200D}
+
+:root{
+  --blue:#1447a0;--white:#f8fbfd;--red:#b3202c;--green:#14613f;--yellow:#f6be2c;--ink:#10203f;
+  --bar:3.25rem;--gap:clamp(1.25rem,3vw,2.5rem);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--bar);-webkit-text-size-adjust:100%}
+body{margin:0;font:400 1.125rem/1.55 Anek,"Anek Deva",system-ui,sans-serif;color:var(--ink);background:var(--ink)}
+img{display:block;width:100%;height:auto}
+figure,h1,h2,h3,p,dl,dd{margin:0}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.wrap{width:min(100% - 2*var(--gap),76rem);margin-inline:auto}
+.skip{position:fixed;left:1rem;top:-5rem;z-index:20;background:#fff;color:var(--ink);padding:.6rem 1rem}
+.skip:focus{top:1rem}
+
+/* Navigation: a line of prayer flags. The current one hangs lower. */
+.line{position:fixed;inset:0 0 auto;z-index:10;display:flex;height:var(--bar)}
+.altimeter{flex:0 0 clamp(5.4rem,16vw,12rem);display:flex;align-items:center;justify-content:center;gap:.25em;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:clamp(1.05rem,2vw,1.5rem);font-variant-numeric:tabular-nums}
+.line nav{flex:1;display:flex;min-width:0}
+.flag{flex:1;min-width:0;height:100%;display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:600;font-size:clamp(.85rem,1.6vw,1.1rem);transition:height .35s cubic-bezier(.3,1.6,.6,1)}
+.altimeter:focus-visible,.flag:focus-visible{outline-offset:-5px}
+.flag:hover{text-decoration:underline}
+.flag[aria-current]{height:calc(100% + .8rem);box-shadow:0 2px 0 #fff}
+.f-blue{background:var(--blue);color:#fff}
+.f-white{background:var(--white)}
+.f-red{background:var(--red);color:#fff}
+.f-green{background:var(--green);color:#fff}
+.f-yellow{background:var(--yellow)}
+.f-ink{background:var(--ink);color:#fff}
+.f-white[aria-current]{box-shadow:0 2px 0 var(--ink)}
+
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;background:#16336d;color:#fff;overflow:hidden}
+.hero img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:60% 100%}
+.hero-text{position:relative;flex:none;width:min(100% - 2*var(--gap),76rem);margin:calc(var(--bar) + 4vh) auto var(--gap);display:flex;flex-direction:column;justify-content:space-between;gap:2rem}
+h1{font-size:clamp(4rem,12.2vw,11.5rem);line-height:.86;font-weight:700;font-stretch:75%;letter-spacing:-.025em;text-wrap:balance}
+.hero-text p{max-width:34rem;font-size:clamp(1.1rem,1.6vw,1.3rem)}
+
+.band{padding-block:clamp(4.5rem,10vw,8.5rem)}
+.blue{background:var(--blue);color:#fff}
+.white{background:var(--white)}
+.red{background:var(--red);color:#fff}
+.green{background:var(--green);color:#fff}
+.yellow{background:var(--yellow)}
+.plan{background:#dfeaf5}
+
+/* Headings widen as the land flattens: 75% in the peaks, 125% on the plains. */
+h2{font-size:clamp(2.5rem,6vw,5.25rem);line-height:.98;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+.blue h2{font-stretch:75%}
+.white h2{font-stretch:86%}
+.red h2{font-stretch:97%}
+.green h2{font-stretch:110%;font-size:clamp(2.2rem,5.3vw,4.7rem)}
+.yellow h2{font-stretch:125%;font-size:clamp(2rem,4.8vw,4.2rem)}
+.intro{display:grid;gap:1.5rem;margin-bottom:clamp(2.5rem,6vw,5rem)}
+.intro h2{max-width:16em}
+.intro p{max-width:38rem;font-size:clamp(1.15rem,1.7vw,1.35rem);line-height:1.5}
+
+/* Places */
+.grid{display:grid;gap:clamp(2.5rem,5vw,4rem) var(--gap)}
+figcaption{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:.35rem 1rem;padding-top:1rem}
+figcaption p{grid-column:1/-1;max-width:36rem}
+figcaption b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+h3{font-size:1.65rem;line-height:1.15;font-weight:650}
+h3 [lang=ne]{font-weight:500;font-size:.8em;margin-left:.3em;white-space:nowrap}
+.lead img{height:min(86vh,56vw);min-height:20rem;object-fit:cover}
+.lead figcaption{padding-top:1.5rem}
+.lead h3{font-size:clamp(1.9rem,3.4vw,2.8rem)}
+.lead figcaption p{font-size:1.2rem;max-width:42rem}
+.red .lead,.yellow .lead{margin-bottom:clamp(3.5rem,7vw,6rem)}
+.green .lead{margin-top:clamp(3.5rem,7vw,6rem)}
+.three img{aspect-ratio:3/2;object-fit:cover}
+.two img{aspect-ratio:8/5;object-fit:cover}
+@media(min-width:48rem){
+  .two{grid-template-columns:1fr 1fr}
+  .three{grid-template-columns:repeat(3,1fr)}
+  .peaks-grid{grid-template-columns:repeat(12,1fr)}
+  .peaks-grid .a{grid-column:6/-1}
+  .peaks-grid .b{grid-column:1/-1}
+  .peaks-grid .c{grid-column:1/8}
+  .peaks-grid .b img{aspect-ratio:2/1;object-fit:cover;object-position:50% 60%}
+}
+
+/* Trek comparison */
+.trek-tool{display:grid;gap:2rem var(--gap)}
+.trek-pick{display:grid;gap:.5rem}
+.trek-pick button{font:inherit;font-weight:600;text-align:left;color:var(--ink);background:none;border:2px solid #b9c8da;padding:.6rem .9rem;cursor:pointer}
+.trek-pick button span{display:block;font-weight:400;font-size:1rem}
+.trek-pick button:hover{border-color:var(--ink)}
+.trek-pick button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.trek-view{min-width:0}
+.trek-head{margin-bottom:1rem}
+.trek-head h3{font-size:2rem}
+.chart{position:relative;height:clamp(17rem,38vw,25rem)}
+.chart svg{display:block;width:100%;height:100%;overflow:visible;touch-action:pan-y}
+.chart text{font-size:15px;fill:#44546f}
+.chart .peak{font-weight:600;fill:var(--ink)}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:#fff;padding:.35rem .7rem;font-size:1rem;line-height:1.35;white-space:nowrap}
+.tip strong{display:block;font-size:1.15rem}
+#trekNote{max-width:42rem;margin:1.25rem 0}
+summary{cursor:pointer;font-weight:600;padding-block:.4rem}
+table{border-collapse:collapse;width:100%;max-width:34rem;margin-top:.5rem}
+th,td{text-align:left;padding:.35rem 1rem .35rem 0;border-bottom:1px solid #cdd8e5}
+th:last-child,td:last-child{text-align:right;padding-right:0;font-variant-numeric:tabular-nums}
+@media(min-width:56rem){
+  .trek-tool{grid-template-columns:17rem 1fr}
+  .trek-pick{align-content:start}
+}
+
+/* Planning */
+.months{border:0;padding:0;margin:0;min-width:0}
+.months legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#months{display:grid;grid-template-columns:repeat(6,1fr);gap:2px}
+#months label{position:relative;background:#fff;text-align:center;padding:.7rem .2rem;font-weight:600;cursor:pointer}
+#months input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#months label:hover{background:#c4d7ea}
+#months label:has(:checked){background:var(--ink);color:#fff}
+#months label:has(:focus-visible){outline:3px solid var(--blue);outline-offset:2px;z-index:1}
+.season{margin-top:2rem}
+.level{display:grid;gap:.1rem 1.5rem;padding:1.1rem 1.25rem}
+.level strong{font-size:1.3rem}
+.level:nth-child(1){background:var(--blue);color:#fff}
+.level:nth-child(2){background:var(--green);color:#fff}
+.level:nth-child(3){background:var(--yellow)}
+.season>p{margin-top:1.25rem;max-width:44rem}
+.before{margin:clamp(4rem,9vw,7rem) 0 2.5rem;font-size:clamp(2rem,4vw,3.4rem)}
+.facts{display:grid;gap:2rem var(--gap)}
+.facts dt{font-weight:650;font-size:1.4rem;margin-bottom:.3rem}
+@media(min-width:48rem){
+  #months{grid-template-columns:repeat(12,1fr)}
+  .level{grid-template-columns:15rem 6rem 1fr;align-items:baseline}
+  .facts{grid-template-columns:1fr 1fr}
+}
+@media(min-width:68rem){.facts{grid-template-columns:repeat(3,1fr);row-gap:3rem}}
+
+footer{background:var(--ink);color:#fff;padding-block:3rem}
+footer ul{padding-left:1.2rem;font-size:1rem}
+footer .wrap>*+*{margin-top:1rem}
+
+@media(max-width:30rem){
+  .flag{font-size:.82rem}
+  .altimeter{font-size:1rem;flex-basis:4.6rem}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .flag{transition:none}
+}
+
+/* Wide screens: keep the summits clear and set the headline on the cloud. */
+@media(min-width:48rem) and (orientation:landscape){
+  .hero img{object-position:50% 35%}
+  .hero-text{flex-direction:row;align-items:flex-end;margin-top:auto}
+  h1{flex:none;width:4.5em;font-size:clamp(3.5rem,min(10.5vw,20vh),11rem)}
+  .hero-text p{max-width:25rem;padding-bottom:.5rem}
+}

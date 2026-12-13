@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nepal, from the top down: a travel guide by altitude</title>
+<meta name="description" content="A travel guide to Nepal ordered by altitude, from Everest at 8,849 m to the plains at 60 m. Places to go, five treks compared day by day, and when to visit.">
+<meta name="theme-color" content="#10203f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath fill='%231447a0' d='M0 0h2v9H0z'/%3E%3Cpath fill='%23fff' d='M2 0h2v9H2z'/%3E%3Cpath fill='%23b3202c' d='M4 0h2v9H4z'/%3E%3Cpath fill='%2314613f' d='M6 0h2v9H6z'/%3E%3Cpath fill='%23f6be2c' d='M8 0h2v9H8z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="line">
+  <a class="altimeter" href="#top" aria-label="Back to the top"><span id="alt">8,849</span> m</a>
+  <nav aria-label="Sections">
+    <a class="flag f-blue" href="#peaks">Peaks</a>
+    <a class="flag f-white" href="#treks">Treks</a>
+    <a class="flag f-red" href="#cities">Cities</a>
+    <a class="flag f-green" href="#lakes">Lakes</a>
+    <a class="flag f-yellow" href="#plains">Plains</a>
+    <a class="flag f-ink" href="#plan">Plan</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero" id="top" data-alt="8849">
+  <img src="images/everest.webp" width="1920" height="1382" fetchpriority="high" alt="Everest and its neighbouring peaks rising above a sea of cloud at dusk">
+  <div class="hero-text">
+    <h1>Nepal, from the top down</h1>
+    <p>The country falls from 8,849 metres to about 60 in less than 200 kilometres. This guide follows it down, and changes colour in the order of a prayer flag: sky, air, fire, water, earth.</p>
+  </div>
+</section>
+
+<section class="band blue" id="peaks">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Peaks: above the last trees</h2>
+      <p>Eight of the world’s fourteen 8,000-metre mountains stand in Nepal or on its border. You don’t have to climb one. Teahouse trails run right to their feet, and the nights are spent in villages that have hosted walkers for decades.</p>
+    </div>
+    <div class="grid peaks-grid">
+      <figure class="place a" data-alt="5416">
+        <img src="images/thorong-la.webp" width="1200" height="800" loading="lazy" alt="A cairn buried in prayer flags on the snow at Thorong La">
+        <figcaption><h3>Thorong La <span lang="ne">थोरोङ ला</span></h3><b>5,416 m</b>
+        <p>The high point of the Annapurna Circuit. Walkers leave before dawn to cross ahead of the wind, then drop 1,600 metres to the temple at Muktinath.</p></figcaption>
+      </figure>
+      <figure class="place b" data-alt="4790">
+        <img src="images/gokyo.webp" width="1600" height="1066" loading="lazy" alt="Turquoise Gokyo lake beside the grey Ngozumpa glacier, seen from Gokyo Ri">
+        <figcaption><h3>Gokyo <span lang="ne">गोक्यो</span></h3><b>4,790 m</b>
+        <p>Turquoise lakes beside Nepal’s longest glacier, a valley west of the busier Everest trail. Climb Gokyo Ri for four 8,000-metre summits in one view.</p></figcaption>
+      </figure>
+      <figure class="place c" data-alt="3867">
+        <img src="images/tengboche.webp" width="1200" height="800" loading="lazy" alt="The red and white gateway of Tengboche monastery in snow">
+        <figcaption><h3>Tengboche <span lang="ne">तेङबोचे</span></h3><b>3,867 m</b>
+        <p>The Khumbu’s best-known monastery, on a ridge facing Ama Dablam. The masked dances of Mani Rimdu are held here each autumn.</p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band white" id="treks">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Treks: five walks, day by day</h2>
+      <p>Pick a trek to see the altitude you reach each day. All five share one scale, so you can compare their heights directly.</p>
+    </div>
+    <div class="trek-tool">
+      <div class="trek-pick" role="group" aria-label="Choose a trek" id="trekPick"></div>
+      <div class="trek-view">
+        <div class="trek-head" aria-live="polite">
+          <h3 id="trekName"></h3>
+          <p id="trekFacts"></p>
+        </div>
+        <div class="chart" id="chart"></div>
+        <p id="trekNote"></p>
+        <details><summary>Show the day-by-day list</summary>
+          <table><thead><tr><th scope="col">Day</th><th scope="col">Place</th><th scope="col">Altitude</th></tr></thead><tbody id="trekRows"></tbody></table>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band red" id="cities">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Cities: three old kingdoms in one valley</h2>
+      <p>Kathmandu, Patan and Bhaktapur were rival royal capitals, each trying to out-build the others. Their palace squares are now a short taxi ride apart, and people still pray, trade and dry chillies in them.</p>
+    </div>
+  </div>
+  <figure class="place lead" data-alt="1401">
+    <img src="images/bhaktapur.webp" width="1920" height="1280" loading="lazy" alt="A festival crowd filling the steps of the five-tiered Nyatapola temple in Bhaktapur">
+    <figcaption class="wrap"><h3>Bhaktapur <span lang="ne">भक्तपुर</span></h3><b>1,401 m</b>
+    <p>Bisket Jatra fills the square below Nyatapola, a five-tiered temple finished in 1702. Stay the night: once the day visitors leave, the brick lanes belong to the town again. Try the juju dhau, a set yoghurt sold in clay bowls.</p></figcaption>
+  </figure>
+  <div class="wrap">
+    <div class="grid three">
+      <figure class="place" data-alt="1400">
+        <img src="images/swayambhunath.webp" width="1200" height="800" loading="lazy" alt="The gilded spire and painted eyes of Swayambhunath stupa">
+        <figcaption><h3>Swayambhunath <span lang="ne">स्वयम्भूनाथ</span></h3>
+        <p>A hilltop stupa at the top of 365 steps, shared with a large troop of monkeys. Go at sunrise for the valley view.</p></figcaption>
+      </figure>
+      <figure class="place">
+        <img src="images/patan.webp" width="1200" height="676" loading="lazy" alt="Stone and brick temples lining Patan Durbar Square">
+        <figcaption><h3>Patan <span lang="ne">पाटन</span></h3>
+        <p>The metalworkers’ city. See the stone Krishna Mandir and the palace museum, then the courtyards where bronze is still cast by hand.</p></figcaption>
+      </figure>
+      <figure class="place">
+        <img src="images/boudhanath.webp" width="1200" height="800" loading="lazy" alt="Prayer flags strung from the spire of the white dome of Boudhanath">
+        <figcaption><h3>Boudhanath <span lang="ne">बौद्धनाथ</span></h3>
+        <p>One of the largest stupas in the world and the centre of Tibetan life in Nepal. Join the evening walk around it, clockwise.</p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band green" id="lakes">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Lakes: slow days around Pokhara</h2>
+      <p>Most people arrive in Pokhara on the way to a trek and wish they had left more time. The Annapurna range stands some 30 kilometres off, with only low hills in between.</p>
+    </div>
+    <div class="grid two">
+      <figure class="place" data-alt="1100">
+        <img src="images/peace-pagoda.webp" width="1200" height="676" loading="lazy" alt="The white World Peace Pagoda above a bank of orange marigolds">
+        <figcaption><h3>World Peace Pagoda <span lang="ne">शान्ति स्तूप</span></h3><b>1,100 m</b>
+        <p>Row across the lake, then walk up through the forest for about an hour. On a clear day the whole Annapurna skyline is laid out to the north.</p></figcaption>
+      </figure>
+      <figure class="place" data-alt="1030">
+        <img src="images/bandipur.webp" width="1200" height="816" loading="lazy" alt="A small tiered temple on the main street of Bandipur">
+        <figcaption><h3>Bandipur <span lang="ne">बन्दीपुर</span></h3><b>1,030 m</b>
+        <p>An old trading town on a ridge between Kathmandu and Pokhara. Its main street is closed to cars, so evenings happen outdoors.</p></figcaption>
+      </figure>
+    </div>
+  </div>
+  <figure class="place lead" data-alt="822">
+    <img src="images/phewa.webp" width="1920" height="1440" loading="lazy" alt="Painted wooden boats moored on the green water of Phewa lake">
+    <figcaption class="wrap"><h3>Phewa Lake <span lang="ne">फेवा ताल</span></h3><b>822 m</b>
+    <p>Hire a painted boat by the hour, with or without someone to row it. On a still morning the pointed summit of Machapuchare is reflected in the water. Paragliders from Sarangkot land near the shore.</p></figcaption>
+  </figure>
+</section>
+
+<section class="band yellow" id="plains">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Plains: jungle, mustard and pilgrims</h2>
+      <p>The Terai is the Nepal that surprises people: flat, hot and green, with rhinos in the grass and bicycles on every road. Many visitors skip it. Give it three days.</p>
+    </div>
+  </div>
+  <figure class="place lead" data-alt="180">
+    <img src="images/chitwan.webp" width="1920" height="1280" loading="lazy" alt="A one-horned rhinoceros and her calf at the edge of the forest in Chitwan">
+    <figcaption class="wrap"><h3>Chitwan <span lang="ne">चितवन</span></h3><b>about 180 m</b>
+    <p>Nepal’s first national park, protected since 1973. Rhino sightings are common from a jeep or canoe, and gharial crocodiles bask on the river banks. Tigers are here too, though few visitors see one.</p></figcaption>
+  </figure>
+  <div class="wrap">
+    <div class="grid two">
+      <figure class="place" data-alt="150">
+        <img src="images/lumbini.webp" width="1200" height="742" loading="lazy" alt="The white Maya Devi temple reflected in its pond at Lumbini">
+        <figcaption><h3>Lumbini <span lang="ne">लुम्बिनी</span></h3><b>150 m</b>
+        <p>The birthplace of the Buddha, marked by a pillar that the emperor Ashoka raised in the third century BC. Rent a bicycle to reach the monasteries built by Buddhist countries around it.</p></figcaption>
+      </figure>
+      <figure class="place" data-alt="74">
+        <img src="images/janakpur.webp" width="1200" height="800" loading="lazy" alt="The domed white façade of Janaki Mandir reflected in a puddle">
+        <figcaption><h3>Janakpur <span lang="ne">जनकपुर</span></h3><b>74 m</b>
+        <p>Sita’s home town in the Ramayana. Janaki Mandir is the heart of it, and the walls of nearby villages carry Mithila paintings made by the women who live there.</p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band plan" id="plan" data-alt="60">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Plan: when to go</h2>
+      <p>The best month depends on how high you’re going. Choose one to see all three levels.</p>
+    </div>
+    <fieldset class="months"><legend>Month</legend><div id="months"></div></fieldset>
+    <div class="season" id="season" aria-live="polite"></div>
+
+    <h2 class="before">Before you book</h2>
+    <dl class="facts">
+      <div><dt>Visa</dt><dd>Most nationalities can get a tourist visa on arrival: US$30 for 15 days, US$50 for 30, US$125 for 90. Bring clean dollar notes. Check your nationality and the online form with the <a href="https://www.immigration.gov.np/">Department of Immigration</a>.</dd></div>
+      <div><dt>Permits and guides</dt><dd>Trekking areas charge an entry permit, and foreign trekkers are generally expected to hire a licensed guide. The details have changed several times recently, so confirm them with the <a href="https://ntb.gov.np/">Nepal Tourism Board</a> or a registered agency.</dd></div>
+      <div><dt>Altitude</dt><dd>Above 3,000 metres, raise your sleeping height by no more than about 500 metres a night and rest every three or four days. If a headache turns into confusion, or you are breathless at rest, go down at once.</dd></div>
+      <div><dt>Money</dt><dd>The currency is the Nepali rupee. Cash machines are easy to find in Kathmandu and Pokhara and rare on the trails. Carry enough cash for the whole walk.</dd></div>
+      <div><dt>Getting around</dt><dd>Mountain roads are slow, so plan by hours and not kilometres. Kathmandu to Pokhara is about 25 minutes by air or most of a day by bus. Leave a spare day around any Lukla flight.</dd></div>
+      <div><dt>Manners</dt><dd>Say namaste with palms together. Walk clockwise around stupas and mani walls, take your shoes off before entering a temple, and ask before photographing people.</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Trek altitudes and times are approximate. Use them to compare routes, not to navigate.</p>
+    <details><summary>Photo credits</summary>
+    <p>All photos are from Wikimedia Commons, resized and cropped for this page.</p>
+    <ul>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Mount_Everest_Peak_Rising_High_Above_Dusk_Clouds.jpg">Everest above the clouds</a> by Megaurab09, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Thorong_la.jpg">Thorong La</a> by Kondephy, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Gokyo_Ri_summit,_Gokyo_Lake,_Nepal,_Himalayas.jpg">Gokyo</a> by Vyacheslav Argenberg, <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Tengboche_Monastery_during_winter.jpg">Tengboche</a> by Samdesherpa, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Bisket_Jatra_festival_2018_at_the_Nyatapola_temple,_Bhaktapur.jpg">Bhaktapur</a> by Nrik kiran, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Swayambhunath_temple_-_an_ancient_religious_architecture_of_Nepal.jpg">Swayambhunath</a> by Nirmal Dulal, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Patan_Durbar_Square-2644.jpg">Patan</a> by Bijay Chaurasia, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Boudhanath_stupa,_Kathmandu_01.jpg">Boudhanath</a> by Bernard Gagnon, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Nepal,_Pokhara,_World_Peace_Pagoda.JPG">World Peace Pagoda</a> by Wolkenkratzer, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Ganesh_Temple_Bandipur_Bandipur_VDC_Tanahau_Gandak_Pradesh_Nepal_Rajesh_Dhungana.jpg">Bandipur</a> by Rajesh Dhungana, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Fewa_Lake,Pokhara,Nepal.jpg">Phewa Lake</a> by Neil.adhikari, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Greater_one-horned_rhinoceros_at_Chitwan.jpg">Chitwan</a> by Aditya Pal, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Lumbini_Maya_Devi_Temple_1.jpg">Lumbini</a> by Rangan Datta Wiki, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Janaki_Temple_Janakpur-Janakpur030315_MG_36680059.jpg">Janakpur</a> by Bijaya 2043, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+    </ul></details>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
